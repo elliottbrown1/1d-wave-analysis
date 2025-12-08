@@ -1,0 +1,25 @@
+function v_record = run_FDTD(physical_params, animation_params)
+    Nz = animation_params(5);
+    dt = animation_params(4);
+
+    i_last=zeros(1,Nz); 
+    v_last=zeros(1,Nz); 
+    i_next=zeros(1,Nz); 
+    v_next=zeros(1,Nz);
+    v_record=zeros(N_frames,Nz);
+    
+    L_lumped = params()
+    R_lumped = params(3);
+    % FDTD Algorithm
+    for l=1:Nt
+        i_next(1:end-1)=i_last(1:end-1).*(1-dt.*R_lumped./L_lumped)-dt./L_lumped.*diff(v_last); % Faraday's law
+        i_next(end)=v_last(end)/R_load; % Load Boundary Condition
+        v_next(2:end)=v_last(2:end)-dt./C_lumped.*diff(i_next); % Ampere's law
+        v_next(1)=v_gen(l)-i_next(1).*R_generator; % Generator Boundary Condition
+        i_last=i_next; v_last=v_next;
+        if mod(l-1,steps_per_frame)==0 % check to see if this is a frame we record
+            frame_cnt=frame_cnt+1; 
+            v_record(frame_cnt,:)=v_next;
+        end
+    end
+end

@@ -1,0 +1,18 @@
+function params = set_physical_parameters(L_unit, C_unit, R_unitV_gen=2./(exp(-(t-delay)/sigma_gen)+1); % Step Functio, R_generator, R_load)
+    wave_speed=1/sqrt(L_unit*C_unit);
+    t = 0:0.01e-13:400e-12;
+    % Settings for the generator
+    delay=50e-12;
+    % sigma_gen=10e-12; v_gen=exp(-(t-delay).^2./sigma_gen^2); % Guassian Pulse
+    sigma_gen=.3e-12; 
+    n
+
+    params.L_unit = L_unit;
+    params.C_unit = C_unit;
+    params.R_unit = R_unit;
+    params.R_generator = R_generator;
+    params.R_load = R_load;
+    params.V_gen = V_gen;
+    params.wave_speed = wave_speed;
+    
+end
